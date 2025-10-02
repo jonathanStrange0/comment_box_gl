@@ -1,0 +1,3208 @@
+{
+    "openapi": "3.0.2",
+    "info": {
+        "title": "Comment Box Database API",
+        "description": "The set of endpoints that allow access to the database",
+        "version": "0.0.1"
+    },
+    "paths": {
+        "/token": {
+            "post": {
+                "tags": [
+                    "Authz"
+                ],
+                "summary": "Generate Jwt",
+                "description": "this function takes in an object with the following properties:\n{enterprise_id: str = None,\nteam_id: str = None,\nuser_id: str = None,}\nthese are used to generate a JWT token, all three of these properties are optional, but at least one must be provided.\nthe return value is an object with the structure:\n{'access_token': <jwt_token>, 'token_type': 'bearer'}.",
+                "operationId": "generate_jwt_token_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TokenData"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Token"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/enterprise/{enterprise_id}": {
+            "get": {
+                "tags": [
+                    "Enterprise"
+                ],
+                "summary": "Read Ent By Id",
+                "description": "\"This function returns an enterprise by id, if the user is authorized to do so.\"\n\n:param `enterprise_id`: The ID of the enterprise to be retrieved\n:type enterprise_id: str\n\n\n:param `auth_id`: The id of the user making the request\n:type auth_id: str\n\n\n:return: An object.",
+                "operationId": "read_ent_by_id_enterprise__enterprise_id__get",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Enterprise"
+                ],
+                "summary": "Update Record",
+                "description": "It updates an enterprise record in the database.\n\n:param enterprise_id: str - the id of the enterprise to update\n:type enterprise_id: str\n:param enterprise: Enterprise - this is the Enterprise model that we created earlier\n:type enterprise: Enterprise\n:param auth_id: str = Depends(authz)\n:type auth_id: str\n:return: The enterprise_copy is being returned.",
+                "operationId": "update_record_enterprise__enterprise_id__put",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Enterprise"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Enterprise"
+                ],
+                "summary": "Delete Record",
+                "description": "It deletes an enterprise object.\n\n:param enterprise_id: The id of the enterprise to be deleted\n:type enterprise_id: str\n:param enterprise: Enterprise - this is the model that we're using to create the object\n:type enterprise: Enterprise\n:param auth_id: str = Depends(authz)\n:type auth_id: str\n:return: A string",
+                "operationId": "delete_record_enterprise__enterprise_id__delete",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/enterprise": {
+            "get": {
+                "tags": [
+                    "Enterprise"
+                ],
+                "summary": "Read Ent By User Or Team Id",
+                "description": "`read` returns the enterprise record for the given slack team id or user id\n\n:param request: The request object that was sent to the function\n:type request: Request\n:param slack_team_id: The Slack team ID of the enterprise\n:type slack_team_id: str\n:param user_id: The user id of the user you want to look up\n:type user_id: str\n:return: The enterprise object is being returned.",
+                "operationId": "read_ent_by_user_or_team_id_enterprise_get",
+                "parameters": [
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Slack Team Id",
+                            "type": "string"
+                        },
+                        "name": "slack_team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "User Id",
+                            "type": "string"
+                        },
+                        "name": "user_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Enterprise"
+                ],
+                "summary": "Create",
+                "description": "Create a new enterprise in the database\n\n:param enterprise: Enterprise - this is the enterprise object that is passed in from the request\nbody\n:type enterprise: Enterprise\n:return: The enterprise_copy is being returned.",
+                "operationId": "create_enterprise_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Enterprise"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/enterprise/{enterprise_id}/api_key/": {
+            "post": {
+                "tags": [
+                    "Enterprise"
+                ],
+                "summary": "Create",
+                "operationId": "create_enterprise__enterprise_id__api_key__post",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/enterprise/{enterprise_id}/api_key": {
+            "delete": {
+                "tags": [
+                    "Enterprise"
+                ],
+                "summary": "Delete Record",
+                "operationId": "delete_record_enterprise__enterprise_id__api_key_delete",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/user": {
+            "get": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Read",
+                "description": "> This function returns a user's information from the database if the user is authorized to do so\n\n:param user_id: str = None, authz_id: str = Depends(authz)\n:type user_id: str\n:param authz_id: str = Depends(authz)\n:type authz_id: str\n:return: The result of the query is being returned.",
+                "operationId": "read_user_get",
+                "parameters": [
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "User Id",
+                            "type": "string"
+                        },
+                        "name": "user_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Email",
+                            "type": "string"
+                        },
+                        "name": "email",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Create",
+                "description": "It creates a user in the database\n\n:param user: User = Depends(get_current_user)\n:type user: User\n:param authz_id: This is the enterpriseId of the user\n:type authz_id: str\n:return: The user object.",
+                "operationId": "create_user_post",
+                "parameters": [
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/User"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/user/{id}": {
+            "put": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Update Record",
+                "description": "> Update a user record in the database\n\n:param id: The id of the record to be updated\n:type id: str\n:param user: User - This is the model that we are using to update the record\n:type user: User\n:param authz_id: The id of the user who is making the request\n:type authz_id: str\n:return: The updated record.",
+                "operationId": "update_record_user__id__put",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Id",
+                            "type": "string"
+                        },
+                        "name": "id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/User"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Delete Record",
+                "description": "> This function deletes a user record from the database\n\n:param id: str - the id of the user to delete\n:type id: str\n:param authz_id: str = Depends(authz)\n:type authz_id: str\n:return: A string.",
+                "operationId": "delete_record_user__id__delete",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Id",
+                            "type": "string"
+                        },
+                        "name": "id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/user/{user_id}/auth/google": {
+            "get": {
+                "tags": [
+                    "Google"
+                ],
+                "summary": "Read Google User",
+                "description": "Read from database",
+                "operationId": "read_google_user_user__user_id__auth_google_get",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "User Id",
+                            "type": "string"
+                        },
+                        "name": "user_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Google"
+                ],
+                "summary": "Create Google User",
+                "operationId": "create_google_user_user__user_id__auth_google_post",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "User Id",
+                            "type": "string"
+                        },
+                        "name": "user_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GoogleUser"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/user/{user_id}/auth/google/{auth_id}": {
+            "put": {
+                "tags": [
+                    "Google"
+                ],
+                "summary": "Update User Record",
+                "operationId": "update_user_record_user__user_id__auth_google__auth_id__put",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "User Id",
+                            "type": "string"
+                        },
+                        "name": "user_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Auth Id",
+                            "type": "string"
+                        },
+                        "name": "auth_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GoogleUser"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Google"
+                ],
+                "summary": "Delete",
+                "operationId": "delete_user__user_id__auth_google__auth_id__delete",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "User Id",
+                            "type": "string"
+                        },
+                        "name": "user_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Auth Id",
+                            "type": "string"
+                        },
+                        "name": "auth_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/enterprise/{enterprise_id}/auth/google": {
+            "get": {
+                "tags": [
+                    "Google"
+                ],
+                "summary": "Read Google Auth",
+                "description": "It returns the google auth object for the enterprise\n\n:param enterprise_id: str = Depends(authz)\n:type enterprise_id: str\n:param authz_id: str = Depends(authz)\n:type authz_id: str",
+                "operationId": "read_google_auth_enterprise__enterprise_id__auth_google_get",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Google"
+                ],
+                "summary": "Create Google Auth",
+                "operationId": "create_google_auth_enterprise__enterprise_id__auth_google_post",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GoogleAuth"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/enterprise/{enterprise_id}/auth/google/{auth_id}": {
+            "put": {
+                "tags": [
+                    "Google"
+                ],
+                "summary": "Update Enterprise Record",
+                "operationId": "update_enterprise_record_enterprise__enterprise_id__auth_google__auth_id__put",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Auth Id",
+                            "type": "string"
+                        },
+                        "name": "auth_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GoogleAuth"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Google"
+                ],
+                "summary": "Delete Google Auth",
+                "operationId": "delete_google_auth_enterprise__enterprise_id__auth_google__auth_id__delete",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Auth Id",
+                            "type": "string"
+                        },
+                        "name": "auth_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/comment": {
+            "get": {
+                "tags": [
+                    "Comment"
+                ],
+                "summary": "Read All",
+                "description": "> This function returns all comments for a user, but only if the user is in the same enterprise as\nthe authenticated user\n\n:param user_id: the id of the user whose comments we want to read\n:type user_id: str\n:param auth_id: str = Depends(authz)\n:type auth_id: str\n:return: A list of dictionaries.",
+                "operationId": "read_all_comment_get",
+                "parameters": [
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Comment"
+                ],
+                "summary": "Create",
+                "description": "The function creates a comment in the database.\n\n:param comment: Comment - this is the comment object that is passed in from the client\n:type comment: Comment\n:param auth_id: str = Depends(authz)\n:type auth_id: str\n:return: The comment that was just created.",
+                "operationId": "create_comment_post",
+                "parameters": [
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Comment"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/comment/user/{user_id}": {
+            "get": {
+                "tags": [
+                    "Comment"
+                ],
+                "summary": "Read By User",
+                "description": "> This function returns all comments for a user, but only if the user is in the same enterprise as\nthe authenticated user\n\n:param user_id: the id of the user whose comments we want to read\n:type user_id: str\n:param auth_id: str = Depends(authz)\n:type auth_id: str\n:return: A list of dictionaries.",
+                "operationId": "read_by_user_comment_user__user_id__get",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "User Id",
+                            "type": "string"
+                        },
+                        "name": "user_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/comment/{id}": {
+            "get": {
+                "tags": [
+                    "Comment"
+                ],
+                "summary": "Read",
+                "description": "> The function `read` takes an `id` and an `auth_id` as arguments, and returns a comment from the\ndatabase if the `auth_id` matches the `enterpriseId` of the user who created the comment\n\n:param id: the id of the comment to be read\n:type id: str\n:param auth_id: str = Depends(authz)\n:type auth_id: str\n:return: A comment",
+                "operationId": "read_comment__id__get",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Id",
+                            "type": "string"
+                        },
+                        "name": "id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Comment"
+                ],
+                "summary": "Update Record",
+                "operationId": "update_record_comment__id__put",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Id",
+                            "type": "string"
+                        },
+                        "name": "id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Comment"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Comment"
+                ],
+                "summary": "Delete Record",
+                "operationId": "delete_record_comment__id__delete",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Id",
+                            "type": "string"
+                        },
+                        "name": "id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/slack_user": {
+            "get": {
+                "tags": [
+                    "Slack"
+                ],
+                "summary": "Read",
+                "description": "Read from database",
+                "operationId": "read_slack_user_get",
+                "parameters": [
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Id",
+                            "type": "string"
+                        },
+                        "name": "id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Slack User Id",
+                            "type": "string"
+                        },
+                        "name": "slack_user_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "User Id",
+                            "type": "string"
+                        },
+                        "name": "user_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Slack"
+                ],
+                "summary": "Create",
+                "operationId": "create_slack_user_post",
+                "parameters": [
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SlackUser"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/slack_user/{id}": {
+            "put": {
+                "tags": [
+                    "Slack"
+                ],
+                "summary": "Update Record",
+                "operationId": "update_record_slack_user__id__put",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Id",
+                            "type": "string"
+                        },
+                        "name": "id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SlackUser"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Slack"
+                ],
+                "summary": "Delete Record",
+                "operationId": "delete_record_slack_user__id__delete",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Id",
+                            "type": "string"
+                        },
+                        "name": "id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/slack_auth": {
+            "get": {
+                "tags": [
+                    "Slack"
+                ],
+                "summary": "Read",
+                "description": "> This function takes in an enterprise id or a team id and returns the corresponding slack auth\ninformation\n\n:param enterprise_id: str = None, team_id: str = None, auth_id: str = Depends(authz)\n:type enterprise_id: str\n:param team_id: str = None,\n:type team_id: str\n:param auth_id: str = Depends(authz)\n:type auth_id: str\n:return: A dictionary of the results of the query.",
+                "operationId": "read_slack_auth_get",
+                "parameters": [
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Slack"
+                ],
+                "summary": "Create",
+                "operationId": "create_slack_auth_post",
+                "parameters": [
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SlackAuth"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/slack_auth/{id}": {
+            "get": {
+                "tags": [
+                    "Slack"
+                ],
+                "summary": "Read",
+                "description": "Read from database",
+                "operationId": "read_slack_auth__id__get",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Id",
+                            "type": "string"
+                        },
+                        "name": "id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Slack"
+                ],
+                "summary": "Update Record",
+                "operationId": "update_record_slack_auth__id__put",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Id",
+                            "type": "string"
+                        },
+                        "name": "id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SlackAuth"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Slack"
+                ],
+                "summary": "Delete Record",
+                "operationId": "delete_record_slack_auth__id__delete",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Id",
+                            "type": "string"
+                        },
+                        "name": "id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/user/vote/{user_id}": {
+            "get": {
+                "tags": [
+                    "Votes"
+                ],
+                "summary": "Read By User",
+                "description": "List all comments for a single user",
+                "operationId": "read_by_user_user_vote__user_id__get",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "User Id",
+                            "type": "string"
+                        },
+                        "name": "user_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/vote/{id}": {
+            "get": {
+                "tags": [
+                    "Votes"
+                ],
+                "summary": "Read By Vote",
+                "description": "Read from database",
+                "operationId": "read_by_vote_vote__id__get",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Id",
+                            "type": "string"
+                        },
+                        "name": "id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Votes"
+                ],
+                "summary": "Update Record",
+                "operationId": "update_record_vote__id__put",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Id",
+                            "type": "string"
+                        },
+                        "name": "id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Vote"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Votes"
+                ],
+                "summary": "Delete Record",
+                "operationId": "delete_record_vote__id__delete",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Id",
+                            "type": "string"
+                        },
+                        "name": "id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/vote": {
+            "post": {
+                "tags": [
+                    "Votes"
+                ],
+                "summary": "Create",
+                "operationId": "create_vote_post",
+                "parameters": [
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Vote"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/score": {
+            "get": {
+                "tags": [
+                    "Scoring"
+                ],
+                "summary": "Read All",
+                "operationId": "read_all_score_get",
+                "parameters": [
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Scoring"
+                ],
+                "summary": "Create",
+                "description": "This function creates a new score pair between two comments and stores them in the CommentScoreTable\n\nArgs:\n    request (Request): _description_\n    auth_id (str, optional): _description_. Defaults to Depends(authz).\n\nReturns:\n    dict: _description_",
+                "operationId": "create_score_post",
+                "parameters": [
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "title": "Scores",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/CommentScore"
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/score/{score_id}": {
+            "get": {
+                "tags": [
+                    "Scoring"
+                ],
+                "summary": "Read",
+                "operationId": "read_score__score_id__get",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Score Id",
+                            "type": "string"
+                        },
+                        "name": "score_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Scoring"
+                ],
+                "summary": "Update",
+                "operationId": "update_score__score_id__put",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Score Id",
+                            "type": "string"
+                        },
+                        "name": "score_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Scoring"
+                ],
+                "summary": "Delete",
+                "operationId": "delete_score__score_id__delete",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Score Id",
+                            "type": "string"
+                        },
+                        "name": "score_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Comment": {
+                "title": "Comment",
+                "type": "object",
+                "properties": {
+                    "comment": {
+                        "title": "Comment",
+                        "type": "object"
+                    },
+                    "value": {
+                        "title": "Value",
+                        "type": "number"
+                    },
+                    "customers": {
+                        "title": "Customers",
+                        "type": "array",
+                        "items": {},
+                        "default": []
+                    },
+                    "userId": {
+                        "title": "Userid",
+                        "type": "string"
+                    },
+                    "enterpriseId": {
+                        "title": "Enterpriseid",
+                        "type": "string"
+                    },
+                    "commentUrl": {
+                        "title": "Commenturl",
+                        "type": "string"
+                    },
+                    "commentTS": {
+                        "title": "Commentts",
+                        "type": "string"
+                    },
+                    "commentChannel": {
+                        "title": "Commentchannel",
+                        "type": "string"
+                    }
+                },
+                "description": "the client object used in database"
+            },
+            "CommentScore": {
+                "title": "CommentScore",
+                "type": "object",
+                "properties": {
+                    "target_id": {
+                        "title": "Target Id",
+                        "type": "string"
+                    },
+                    "comparison_id": {
+                        "title": "Comparison Id",
+                        "type": "string"
+                    },
+                    "score": {
+                        "title": "Score",
+                        "type": "number"
+                    }
+                }
+            },
+            "Enterprise": {
+                "title": "Enterprise",
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "title": "Name",
+                        "type": "string"
+                    },
+                    "email": {
+                        "title": "Email",
+                        "type": "string"
+                    },
+                    "logo": {
+                        "title": "Logo",
+                        "type": "string"
+                    },
+                    "feedbackPrompts": {
+                        "title": "Feedbackprompts",
+                        "type": "array",
+                        "items": {}
+                    },
+                    "googleSheetOutputId": {
+                        "title": "Googlesheetoutputid",
+                        "type": "string"
+                    },
+                    "slackOutputChannel": {
+                        "title": "Slackoutputchannel",
+                        "type": "string"
+                    },
+                    "slackTeamId": {
+                        "title": "Slackteamid",
+                        "type": "string"
+                    }
+                },
+                "description": "the client object used in database"
+            },
+            "GoogleAuth": {
+                "title": "GoogleAuth",
+                "type": "object",
+                "properties": {
+                    "authObject": {
+                        "title": "Authobject",
+                        "type": "object"
+                    },
+                    "googleSheetId": {
+                        "title": "Googlesheetid",
+                        "type": "string"
+                    }
+                },
+                "description": "A record of the google oauth2 auth object for each user who's added google."
+            },
+            "GoogleUser": {
+                "title": "GoogleUser",
+                "type": "object",
+                "properties": {
+                    "authObject": {
+                        "title": "Authobject",
+                        "type": "object"
+                    },
+                    "googleSheetId": {
+                        "title": "Googlesheetid",
+                        "type": "string"
+                    }
+                },
+                "description": "A record of the google oauth2 auth object for each user who's added google."
+            },
+            "HTTPValidationError": {
+                "title": "HTTPValidationError",
+                "type": "object",
+                "properties": {
+                    "detail": {
+                        "title": "Detail",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        }
+                    }
+                }
+            },
+            "SlackAuth": {
+                "title": "SlackAuth",
+                "type": "object",
+                "properties": {
+                    "authObject": {
+                        "title": "Authobject",
+                        "type": "object"
+                    },
+                    "teamId": {
+                        "title": "Teamid",
+                        "type": "string"
+                    },
+                    "teamName": {
+                        "title": "Teamname",
+                        "type": "string"
+                    },
+                    "botId": {
+                        "title": "Botid",
+                        "type": "string"
+                    },
+                    "botUserId": {
+                        "title": "Botuserid",
+                        "type": "string"
+                    },
+                    "accessToken": {
+                        "title": "Accesstoken",
+                        "type": "string"
+                    },
+                    "slackUserId": {
+                        "title": "Slackuserid",
+                        "type": "string"
+                    },
+                    "outputChannel": {
+                        "title": "Outputchannel",
+                        "type": "string"
+                    },
+                    "enterpriseId": {
+                        "title": "Enterpriseid",
+                        "type": "string"
+                    }
+                },
+                "description": "Global access to the slack details that matter"
+            },
+            "SlackUser": {
+                "title": "SlackUser",
+                "type": "object",
+                "properties": {
+                    "authObject": {
+                        "title": "Authobject",
+                        "type": "object"
+                    },
+                    "teamId": {
+                        "title": "Teamid",
+                        "type": "string"
+                    },
+                    "teamName": {
+                        "title": "Teamname",
+                        "type": "string"
+                    },
+                    "botId": {
+                        "title": "Botid",
+                        "type": "string"
+                    },
+                    "botUserId": {
+                        "title": "Botuserid",
+                        "type": "string"
+                    },
+                    "accessToken": {
+                        "title": "Accesstoken",
+                        "type": "string"
+                    },
+                    "slackUserId": {
+                        "title": "Slackuserid",
+                        "type": "string"
+                    },
+                    "userId": {
+                        "title": "Userid",
+                        "type": "string"
+                    },
+                    "outputChannel": {
+                        "title": "Outputchannel",
+                        "type": "string"
+                    }
+                },
+                "description": "the client object used in database"
+            },
+            "Token": {
+                "title": "Token",
+                "required": [
+                    "access_token",
+                    "token_type",
+                    "enterprise_id"
+                ],
+                "type": "object",
+                "properties": {
+                    "access_token": {
+                        "title": "Access Token",
+                        "type": "string"
+                    },
+                    "token_type": {
+                        "title": "Token Type",
+                        "type": "string"
+                    },
+                    "enterprise_id": {
+                        "title": "Enterprise Id",
+                        "type": "string"
+                    }
+                }
+            },
+            "TokenData": {
+                "title": "TokenData",
+                "type": "object",
+                "properties": {
+                    "team_id": {
+                        "title": "Team Id",
+                        "type": "string"
+                    },
+                    "user_id": {
+                        "title": "User Id",
+                        "type": "string"
+                    },
+                    "enterprise_id": {
+                        "title": "Enterprise Id",
+                        "type": "string"
+                    }
+                }
+            },
+            "User": {
+                "title": "User",
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "title": "Name",
+                        "type": "string"
+                    },
+                    "email": {
+                        "title": "Email",
+                        "type": "string"
+                    },
+                    "emailVerified": {
+                        "title": "Emailverified",
+                        "type": "boolean"
+                    },
+                    "image": {
+                        "title": "Image",
+                        "type": "string"
+                    },
+                    "admin": {
+                        "title": "Admin",
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "enterpriseId": {
+                        "title": "Enterpriseid",
+                        "type": "string"
+                    }
+                },
+                "description": "the client object used in database"
+            },
+            "ValidationError": {
+                "title": "ValidationError",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "type": "object",
+                "properties": {
+                    "loc": {
+                        "title": "Location",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "msg": {
+                        "title": "Message",
+                        "type": "string"
+                    },
+                    "type": {
+                        "title": "Error Type",
+                        "type": "string"
+                    }
+                }
+            },
+            "Vote": {
+                "title": "Vote",
+                "type": "object",
+                "properties": {
+                    "vote": {
+                        "title": "Vote",
+                        "type": "string"
+                    },
+                    "category": {
+                        "title": "Category",
+                        "type": "string"
+                    },
+                    "user_id": {
+                        "title": "User Id",
+                        "type": "string"
+                    }
+                },
+                "description": "_summary_\n\nArgs:\n    BaseModel (_type_): _description_"
+            }
+        },
+        "securitySchemes": {
+            "OAuth2PasswordBearer": {
+                "type": "oauth2",
+                "flows": {
+                    "password": {
+                        "scopes": {},
+                        "tokenUrl": "token"
+                    }
+                }
+            }
+        }
+    }
+}

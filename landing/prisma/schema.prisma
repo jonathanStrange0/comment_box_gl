@@ -1,0 +1,151 @@
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Account {
+  id                 String    @id
+  userId             String
+  type               String
+  provider           String
+  providerAccountId  String
+  refresh_token      String?
+  access_token       String?
+  expires_at         Int?
+  token_type         String?
+  scope              String?
+  id_token           String?
+  session_state      String?
+  oauth_token_secret String?
+  oauth_token        String?
+  createdAt          DateTime? @default(now())
+  updatedAt          DateTime?
+  User               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Comment {
+  id        String    @id
+  comment   Json
+  userId    String
+  value     Float
+  createdAt DateTime? @default(now())
+  customers String[]
+  updatedAt DateTime?
+  User      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Enterprise {
+  id                  String     @id
+  name                String?
+  email               String?    @unique
+  logo                String?
+  feedbackPrompts     String[]
+  googleSheetOutputId String?
+  slackOutputChannel  String?
+  createdAt           DateTime?  @default(now())
+  updatedAt           DateTime?
+  SlackTeamId         String?
+  SlackAuth           SlackAuth?
+  User                User[]
+}
+
+model GoogleUser {
+  id            String   @id
+  authObject    Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime
+  userId        String   @unique
+  googleSheetId String?
+  User          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PotentialUsers {
+  id        String    @id
+  email     String
+  createdAt DateTime? @default(now())
+  updatedAt DateTime?
+}
+
+model Session {
+  id           String   @id
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  User         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model SlackAuth {
+  id            String      @id
+  authObject    Json?
+  teamId        String?
+  teamName      String?
+  botId         String?
+  botUserId     String?
+  accessToken   String?
+  slackUserId   String?
+  createdAt     DateTime?   @default(now())
+  updatedAt     DateTime?
+  outputChannel String?
+  enterpriseId  String?     @unique
+  Enterprise    Enterprise? @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+}
+
+model SlackUser {
+  id            String    @id
+  authObject    Json?
+  teamId        String?
+  teamName      String?
+  accessToken   String?
+  userId        String    @unique
+  slackUserId   String?
+  botId         String?
+  botUserId     String?
+  createdAt     DateTime? @default(now())
+  updatedAt     DateTime?
+  outputChannel String?
+  User          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model User {
+  id            String      @id
+  name          String?
+  email         String?     @unique
+  image         String?
+  admin         Boolean     @default(false)
+  createdAt     DateTime?   @default(now())
+  updatedAt     DateTime?
+  enterpriseId  String?
+  emailVerified Boolean?
+  Account       Account[]
+  Comment       Comment[]
+  GoogleUser    GoogleUser?
+  Session       Session[]
+  SlackUser     SlackUser?
+  Enterprise    Enterprise? @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+  Vote          Vote[]
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Vote {
+  id            String    @id
+  vote          String
+  vote_category String
+  createdAt     DateTime? @default(now())
+  updatedAt     DateTime?
+  userId        String
+  User          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,203 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// there have been choices made that force the naming of table columns to be cammel case
+// in order to keep things working correctly.
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Account {
+  id                 String    @id @default(cuid())
+  userId             String
+  type               String
+  provider           String
+  providerAccountId  String
+  refresh_token      String?   @db.Text
+  access_token       String?   @db.Text
+  expires_at         Int?
+  token_type         String?
+  scope              String?
+  id_token           String?   @db.Text
+  session_state      String?
+  oauth_token_secret String?
+  oauth_token        String?
+  createdAt          DateTime? @default(now())
+  updatedAt          DateTime? @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model User {
+  id            String     @id @default(cuid())
+  name          String?
+  email         String?    @unique
+  emailVerified Boolean?
+  image         String?
+  admin         Boolean    @default(false)
+  createdAt     DateTime?  @default(now())
+  updatedAt     DateTime?  @updatedAt
+  accounts      Account[]
+  sessions      Session[]
+  comments      Comment[]
+  votes         Vote[]
+  slackUser     SlackUser?
+
+  enterprise   Enterprise? @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+  enterpriseId String?
+  GoogleUser   GoogleUser?
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// app specific data models
+
+model Enterprise {
+  id                  String    @id @default(cuid())
+  name                String?
+  email               String?   @unique
+  logo                String?
+  feedbackPrompts     String[]
+  googleSheetOutputId String?
+  slackOutputChannel  String?
+  SlackTeamId         String?   @unique
+  createdAt           DateTime? @default(now())
+  updatedAt           DateTime? @updatedAt
+  apiKey              String?
+
+  users      User[]
+  slackAuth  SlackAuth?
+  googleAuth GoogleAuth?
+  comments   Comment[]
+  commentScores CommentScore[]
+}
+
+model Comment {
+  id             String    @id @default(cuid())
+  comment        Json
+  value          Float
+  customers      String[]
+  createdAt      DateTime? @default(now())
+  updatedAt      DateTime? @updatedAt
+  commentUrl     String?
+  commentTS      String?
+  commentChannel String?
+
+  user              User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId            String
+  enterprise        Enterprise?    @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+  enterpriseId      String?
+  targetComment     CommentScore[] @relation("targetComment_id")
+  comparisonComment CommentScore[] @relation("comparisonComment_id")
+}
+
+model CommentScore {
+  id                String    @id @default(cuid())
+  targetId          String
+  comparisonId      String
+  score             Float
+  createdAt         DateTime? @default(now())
+  updatedAt         DateTime? @updatedAt
+  enterpriseId     String
+
+  enterprise        Enterprise @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+  targetComment     Comment   @relation("targetComment_id", fields: [targetId], references: [id], onDelete: Cascade)
+  comparisonComment Comment   @relation("comparisonComment_id", fields: [comparisonId], references: [id], onDelete: Cascade)
+}
+
+model SlackUser {
+  id            String    @id @default(cuid())
+  authObject    Json?
+  teamId        String?
+  teamName      String?
+  botId         String?
+  botUserId     String?
+  accessToken   String?
+  slackUserId   String?
+  createdAt     DateTime? @default(now())
+  updatedAt     DateTime? @updatedAt
+  outputChannel String?
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String @unique
+}
+
+model SlackAuth {
+  id            String    @id @default(cuid())
+  authObject    Json?
+  teamId        String?
+  teamName      String?
+  botId         String?
+  botUserId     String?
+  accessToken   String?
+  slackUserId   String?
+  createdAt     DateTime? @default(now())
+  updatedAt     DateTime? @updatedAt
+  outputChannel String?
+
+  enterprise   Enterprise? @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+  enterpriseId String?     @unique
+}
+
+model GoogleUser {
+  id            String   @id @default(cuid())
+  authObject    Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  googleSheetId String?
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String @unique
+}
+
+model GoogleAuth {
+  id            String   @id @default(cuid())
+  authObject    Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  googleSheetId String?
+
+  enterprise   Enterprise @relation(fields: [enterpriseId], references: [id], onDelete: Cascade)
+  enterpriseId String     @unique
+}
+
+model Vote {
+  id            String    @id @default(cuid())
+  vote          String
+  vote_category String
+  createdAt     DateTime? @default(now())
+  updatedAt     DateTime? @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+}
+
+model PotentialUsers {
+  id        String    @id @default(cuid())
+  email     String
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}

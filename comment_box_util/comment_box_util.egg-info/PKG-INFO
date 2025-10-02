@@ -1,0 +1,15 @@
+Metadata-Version: 2.1
+Name: comment-box-util
+Version: 0.0.4
+Summary: Comment Box Utility Functions
+Author: Jonathan Mucha
+Author-email: <jonathan@coimmentbox.app>
+Keywords: python,first package
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Education
+Classifier: Programming Language :: Python :: 2
+Classifier: Programming Language :: Python :: 3
+Classifier: Operating System :: MacOS :: MacOS X
+Classifier: Operating System :: Microsoft :: Windows
+
+A utility package that has functions to help with comment box. Specifically is has functions that are needed across multiple comment box services.

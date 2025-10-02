@@ -1,0 +1,322 @@
+{
+    "openapi": "3.0.2",
+    "info": {
+        "title": "Comment Box Google Adapter API",
+        "description": "The set of endpoints that allow access to google's oauthed applications",
+        "version": "0.0.1"
+    },
+    "paths": {
+        "/user/{user_id}/auth": {
+            "get": {
+                "tags": [
+                    "Oauth",
+                    "Oauth"
+                ],
+                "summary": "Get Auth",
+                "description": "call this endpoint to initiate the google oauth flow",
+                "operationId": "get_auth_user__user_id__auth_get",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "User Id"
+                        },
+                        "name": "user_id",
+                        "in": "path"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/oauth2callback/": {
+            "get": {
+                "tags": [
+                    "Oauth",
+                    "Oauth"
+                ],
+                "summary": "Get Auth",
+                "description": "Redirect endpoint for google oauth. Access code is exchanged for a token here.",
+                "operationId": "get_auth_oauth2callback__get",
+                "parameters": [
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Code"
+                        },
+                        "name": "code",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "State"
+                        },
+                        "name": "state",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/output_sheet/{user_id}": {
+            "post": {
+                "tags": [
+                    "Sheets",
+                    "Sheets"
+                ],
+                "summary": "Create Output Sheet",
+                "description": "get or create a google spreadsheet that can be used to track requests.\n\nReturns:\n    Dict: {user_id: str, sheet_id: srt}",
+                "operationId": "create_output_sheet_output_sheet__user_id__post",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "User Id",
+                            "type": "string"
+                        },
+                        "name": "user_id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        },
+        "/user/{id}/sheet/comment": {
+            "post": {
+                "tags": [
+                    "Sheets",
+                    "Sheets"
+                ],
+                "summary": "Add Comment",
+                "description": "It takes a comment object, and adds it to a google sheet\n\n:param id: the user id\n:type id: str\n:param comment: Comment = Body(..., embed=True)\n:type comment: Comment\n:param request: Request - this is the request object that is passed to the function\n:type request: Request\n:param auth_id: str = Depends(authz)\n:type auth_id: str\n:return: The link to the google sheet",
+                "operationId": "add_comment_user__id__sheet_comment_post",
+                "parameters": [
+                    {
+                        "required": true,
+                        "schema": {
+                            "title": "Id",
+                            "type": "string"
+                        },
+                        "name": "id",
+                        "in": "path"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Team Id",
+                            "type": "string"
+                        },
+                        "name": "team_id",
+                        "in": "query"
+                    },
+                    {
+                        "required": false,
+                        "schema": {
+                            "title": "Enterprise Id",
+                            "type": "string"
+                        },
+                        "name": "enterprise_id",
+                        "in": "query"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Comment"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "OAuth2PasswordBearer": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Comment": {
+                "title": "Comment",
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "title": "Title",
+                        "type": "string"
+                    },
+                    "message": {
+                        "title": "Message",
+                        "type": "string"
+                    },
+                    "customers": {
+                        "title": "Customers",
+                        "type": "array",
+                        "items": {}
+                    },
+                    "reporter": {
+                        "title": "Reporter",
+                        "type": "string"
+                    },
+                    "value": {
+                        "title": "Value",
+                        "type": "number"
+                    }
+                },
+                "description": "\"\n\nAll the details necessary to add a comment to a google sheet"
+            },
+            "HTTPValidationError": {
+                "title": "HTTPValidationError",
+                "type": "object",
+                "properties": {
+                    "detail": {
+                        "title": "Detail",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        }
+                    }
+                }
+            },
+            "ValidationError": {
+                "title": "ValidationError",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "type": "object",
+                "properties": {
+                    "loc": {
+                        "title": "Location",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "msg": {
+                        "title": "Message",
+                        "type": "string"
+                    },
+                    "type": {
+                        "title": "Error Type",
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "securitySchemes": {
+            "OAuth2PasswordBearer": {
+                "type": "oauth2",
+                "flows": {
+                    "password": {
+                        "scopes": {},
+                        "tokenUrl": "token"
+                    }
+                }
+            }
+        }
+    }
+}

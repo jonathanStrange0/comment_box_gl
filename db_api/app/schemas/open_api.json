@@ -1,0 +1,958 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "Custom title",
+    "description": "This is a very custom OpenAPI schema",
+    "version": "2.5.0"
+  },
+  "paths": {
+    "/enterprise/{enterprise_id}": {
+      "get": {
+        "tags": ["Enterprise"],
+        "summary": "Read",
+        "description": "Read from database",
+        "operationId": "read_enterprise__enterprise_id__get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "Enterprise Id", "type": "string" },
+            "name": "enterprise_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["Enterprise"],
+        "summary": "Update Record",
+        "operationId": "update_record_enterprise__enterprise_id__put",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "Enterprise Id", "type": "string" },
+            "name": "enterprise_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Enterprise" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Enterprise"],
+        "summary": "Update Record",
+        "operationId": "update_record_enterprise__enterprise_id__delete",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "Enterprise Id", "type": "string" },
+            "name": "enterprise_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Enterprise" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/enterprise": {
+      "post": {
+        "tags": ["Enterprise"],
+        "summary": "Create",
+        "operationId": "create_enterprise_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Enterprise" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/{id}": {
+      "get": {
+        "tags": ["User"],
+        "summary": "Read",
+        "description": "Read from database",
+        "operationId": "read_user__id__get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "Id", "type": "string" },
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["User"],
+        "summary": "Update Record",
+        "operationId": "update_record_user__id__put",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "Id", "type": "string" },
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/User" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["User"],
+        "summary": "Update Record",
+        "operationId": "update_record_user__id__delete",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "Id", "type": "string" },
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user": {
+      "post": {
+        "tags": ["User"],
+        "summary": "Create",
+        "operationId": "create_user_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/User" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/{user_id}/auth/google": {
+      "get": {
+        "tags": ["Google"],
+        "summary": "Read",
+        "description": "Read from database",
+        "operationId": "read_user__user_id__auth_google_get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "User Id" },
+            "name": "user_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Google"],
+        "summary": "Create",
+        "operationId": "create_user__user_id__auth_google_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "User Id", "type": "string" },
+            "name": "user_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/GoogleUser" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/{user_id}/auth/google/{auth_id}": {
+      "put": {
+        "tags": ["Google"],
+        "summary": "Update Record",
+        "operationId": "update_record_user__user_id__auth_google__auth_id__put",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "User Id", "type": "string" },
+            "name": "user_id",
+            "in": "path"
+          },
+          {
+            "required": true,
+            "schema": { "title": "Auth Id", "type": "string" },
+            "name": "auth_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/GoogleUser" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Google"],
+        "summary": "Delete",
+        "operationId": "delete_user__user_id__auth_google__auth_id__delete",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "User Id", "type": "string" },
+            "name": "user_id",
+            "in": "path"
+          },
+          {
+            "required": true,
+            "schema": { "title": "Auth Id", "type": "string" },
+            "name": "auth_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["Google"],
+        "summary": "Update Record",
+        "operationId": "update_record_user__user_id__auth_google__auth_id__patch",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "User Id", "type": "string" },
+            "name": "user_id",
+            "in": "path"
+          },
+          {
+            "required": true,
+            "schema": { "title": "Auth Id", "type": "string" },
+            "name": "auth_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/GoogleUser" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/comment/{user_id}": {
+      "get": {
+        "tags": ["Comment"],
+        "summary": "Read",
+        "description": "List all comments for a single user",
+        "operationId": "read_comment__user_id__get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "User Id", "type": "string" },
+            "name": "user_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/comment/{id}": {
+      "get": {
+        "tags": ["Comment"],
+        "summary": "Read",
+        "description": "Read from database",
+        "operationId": "read_comment__id__get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "Id", "type": "string" },
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["Comment"],
+        "summary": "Update Record",
+        "operationId": "update_record_comment__id__put",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "Id", "type": "string" },
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Comment" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Comment"],
+        "summary": "Update Record",
+        "operationId": "update_record_comment__id__delete",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "Id", "type": "string" },
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/comment": {
+      "post": {
+        "tags": ["Comment"],
+        "summary": "Create",
+        "operationId": "create_comment_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Comment" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/slack_user/{id}": {
+      "get": {
+        "tags": ["Slack"],
+        "summary": "Read",
+        "description": "Read from database",
+        "operationId": "read_slack_user__id__get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "Id", "type": "string" },
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["Slack"],
+        "summary": "Update Record",
+        "operationId": "update_record_slack_user__id__put",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "Id", "type": "string" },
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SlackAuth" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Slack"],
+        "summary": "Update Record",
+        "operationId": "update_record_slack_user__id__delete",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "Id", "type": "string" },
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/slack_user": {
+      "post": {
+        "tags": ["Slack"],
+        "summary": "Create",
+        "operationId": "create_slack_user_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SlackUser" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/slack_auth/{enterprise_id}": {
+      "get": {
+        "tags": ["Slack"],
+        "summary": "Read",
+        "description": "Read from database",
+        "operationId": "read_slack_auth__enterprise_id__get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "Enterprise Id", "type": "string" },
+            "name": "enterprise_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/slack_auth/{id}": {
+      "get": {
+        "tags": ["Slack"],
+        "summary": "Read",
+        "description": "Read from database",
+        "operationId": "read_slack_auth__id__get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "Id", "type": "string" },
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Slack"],
+        "summary": "Update Record",
+        "operationId": "update_record_slack_auth__id__delete",
+        "parameters": [
+          {
+            "required": true,
+            "schema": { "title": "Id", "type": "string" },
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/slack_auth": {
+      "post": {
+        "tags": ["Slack"],
+        "summary": "Create",
+        "operationId": "create_slack_auth_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SlackAuth" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Comment": {
+        "title": "Comment",
+        "type": "object",
+        "properties": {
+          "id": { "title": "Id", "type": "string" },
+          "comment": { "title": "Comment", "type": "object" },
+          "value": { "title": "Value", "type": "number" },
+          "customers": {
+            "title": "Customers",
+            "type": "array",
+            "items": {},
+            "default": []
+          },
+          "userId": { "title": "Userid", "type": "string" }
+        },
+        "description": "the client object used in database"
+      },
+      "Enterprise": {
+        "title": "Enterprise",
+        "type": "object",
+        "properties": {
+          "id": { "title": "Id", "type": "string" },
+          "name": { "title": "Name", "type": "string" },
+          "email": { "title": "Email", "type": "string" },
+          "logo": { "title": "Logo", "type": "string" },
+          "feedbackPrompts": {
+            "title": "Feedbackprompts",
+            "type": "array",
+            "items": {}
+          },
+          "googleSheetOutputId": {
+            "title": "Googlesheetoutputid",
+            "type": "string"
+          },
+          "slackOutputChannel": {
+            "title": "Slackoutputchannel",
+            "type": "string"
+          }
+        },
+        "description": "the client object used in database"
+      },
+      "GoogleUser": {
+        "title": "GoogleUser",
+        "type": "object",
+        "properties": {
+          "auth_object": { "title": "Auth Object", "type": "object" },
+          "googleSheetId": { "title": "Googlesheetid", "type": "string" },
+          "user_id": { "title": "User Id", "type": "string" }
+        },
+        "description": "A record of the google oauth2 auth object for each user whos added google."
+      },
+      "HTTPValidationError": {
+        "title": "HTTPValidationError",
+        "type": "object",
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ValidationError" }
+          }
+        }
+      },
+      "SlackAuth": {
+        "title": "SlackAuth",
+        "type": "object",
+        "properties": {
+          "id": { "title": "Id", "type": "string" },
+          "authObject": { "title": "Authobject", "type": "object" },
+          "teamId": { "title": "Teamid", "type": "number" },
+          "teamName": { "title": "Teamname", "type": "number" },
+          "botId": { "title": "Botid", "type": "number" },
+          "botUserId": { "title": "Botuserid", "type": "number" },
+          "accessToken": { "title": "Accesstoken", "type": "number" },
+          "slackUserId": { "title": "Slackuserid", "type": "number" },
+          "outputChannel": { "title": "Outputchannel", "type": "string" },
+          "enterpriseId": { "title": "Enterpriseid", "type": "string" }
+        },
+        "description": "Global access to the slack details that matter"
+      },
+      "SlackUser": {
+        "title": "SlackUser",
+        "type": "object",
+        "properties": {
+          "id": { "title": "Id", "type": "string" },
+          "authObject": { "title": "Authobject", "type": "object" },
+          "teamId": { "title": "Teamid", "type": "number" },
+          "teamName": { "title": "Teamname", "type": "number" },
+          "botId": { "title": "Botid", "type": "number" },
+          "botUserId": { "title": "Botuserid", "type": "number" },
+          "accessToken": { "title": "Accesstoken", "type": "number" },
+          "slackUserId": { "title": "Slackuserid", "type": "number" },
+          "userId": { "title": "Userid", "type": "string" },
+          "outputChannel": { "title": "Outputchannel", "type": "string" }
+        },
+        "description": "the client object used in database"
+      },
+      "User": {
+        "title": "User",
+        "type": "object",
+        "properties": {
+          "name": { "title": "Name", "type": "string" },
+          "email": { "title": "Email", "type": "string" },
+          "emailVerified": { "title": "Emailverified", "type": "string" },
+          "image": { "title": "Image", "type": "string" },
+          "admin": { "title": "Admin", "type": "string" },
+          "comments": { "title": "Comments", "type": "string" },
+          "enterpriseId": { "title": "Enterpriseid", "type": "string" }
+        },
+        "description": "the client object used in database"
+      },
+      "ValidationError": {
+        "title": "ValidationError",
+        "required": ["loc", "msg", "type"],
+        "type": "object",
+        "properties": {
+          "loc": {
+            "title": "Location",
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "msg": { "title": "Message", "type": "string" },
+          "type": { "title": "Error Type", "type": "string" }
+        }
+      }
+    }
+  }
+}

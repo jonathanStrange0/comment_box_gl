@@ -1,0 +1,16 @@
+# FROM nginx
+#trying a container with letsencrypt already installed
+FROM jonasal/nginx-certbot:4
+
+ENV CERTBOT_EMAIL=jonathan@commentbox.app
+
+ENV DOMAINS=commentbox.app
+
+# ENV STAGING=1
+
+# ENV DEBUG=1
+
+
+COPY nginx.conf.prod /etc/nginx/user_conf.d/default.conf
+
+# CMD ["nginx", "-g", "daemon off;"]

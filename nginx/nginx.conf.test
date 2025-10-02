@@ -1,0 +1,78 @@
+
+server {
+    listen 443 ssl;
+    server_name test.commentbox.app;
+
+    # Load the certificate files.
+    ssl_certificate /etc/letsencrypt/live/commentbox.app/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/commentbox.app/privkey.pem;
+    ssl_trusted_certificate /etc/letsencrypt/live/commentbox.app/chain.pem;
+
+    # Load the Diffie-Hellman parameter.
+    ssl_dhparam /etc/letsencrypt/dhparams/dhparam.pem;
+
+    location / {
+        # This would be the directory where your React app's static files are stored at
+        #  rewrite ^(:3000)/(.*) :8181/$2 break; #handle the loggout redirect from next-auth.js
+        # proxy_bind 127.0.0.2;
+        proxy_pass http://landing:3000;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-NginX-Proxy true;
+        proxy_ssl_session_reuse off;
+        proxy_set_header Host $http_host;
+
+
+    }
+
+    location /slack {
+        rewrite ^/slack/(.*) /$1 break;
+        proxy_pass http://api:80;
+
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-NginX-Proxy true;
+        proxy_ssl_session_reuse off;
+        proxy_set_header Host $http_host;
+        proxy_cache_bypass $http_upgrade;
+        proxy_redirect off;
+    }
+
+    location /google {
+        rewrite ^/google/(.*) /$1 break;
+        proxy_pass http://google:80;
+
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-NginX-Proxy true;
+        proxy_ssl_session_reuse off;
+        proxy_set_header Host $http_host;
+        proxy_cache_bypass $http_upgrade;
+        proxy_redirect off;
+    }
+
+    location /db {
+        rewrite ^/db/(.*) /$1 break;
+        proxy_pass http://db:80;
+
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-NginX-Proxy true;
+        proxy_ssl_session_reuse off;
+        proxy_set_header Host $http_host;
+        proxy_cache_bypass $http_upgrade;
+        proxy_redirect off;
+    }
+    location /ml {
+        rewrite ^/ml/(.*) /$1 break;
+        proxy_pass http://ml:80;
+
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-NginX-Proxy true;
+        proxy_ssl_session_reuse off;
+        proxy_set_header Host $http_host;
+        proxy_cache_bypass $http_upgrade;
+        proxy_redirect off;
+    }
+}

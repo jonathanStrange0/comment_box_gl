@@ -1,0 +1,10 @@
+{
+  "/_app": "pages/_app.js",
+  "/_error": "pages/_error.js",
+  "/_document": "pages/_document.js",
+  "/about": "pages/about.js",
+  "/api/auth/[...nextauth]": "pages/api/auth/[...nextauth].js",
+  "/api/oauth/slack/redirect": "pages/api/oauth/slack/redirect.js",
+  "/api/oauth/slack/uninstall": "pages/api/oauth/slack/uninstall.js",
+  "/": "pages/index.js"
+}

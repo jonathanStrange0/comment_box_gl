@@ -1,0 +1,467 @@
+version: "3.3"
+
+services:
+
+  # rabbitmq:
+  #   image: gcr.io/comment-box-dev/comment_box_rabbit_prod:latest
+  #   build:
+  #     context: rabbit_mq
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - "5672:5672"
+  #     - "15672:15672"
+  #   # environment:
+  #   #   - RABBITMQ_HOST=rabbitmq
+  #   networks:
+  #     - api
+  rabbitmq:
+    image: gcr.io/comment-box-dev/comment_box_rabbit:latest
+    build:
+      context: rabbit_mq
+      dockerfile: Dockerfile
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      - RABBITMQ_HOST=rabbitmq
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 2
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints: [ node.labels.service == logs ]
+    networks:
+      - api
+
+
+  log_listener:
+    image: gcr.io/comment-box-dev/comment_box_log_listener_prod:latest
+    build:
+      context: logging/log_listener/
+      dockerfile: Dockerfile
+    # volumes:
+    #   - ./logging/log_listener:/log_listener:z
+    # ports:
+    #   - "5000:5000"
+    env_file:
+      - ./.env.prod.local
+    networks:
+      - api
+    links:
+      - fluentd
+    logging:
+      driver: "fluentd"
+      options:
+        # fluentd-address: "fluentd:24224"
+        fluentd-async-connect: "true"
+        tag: log.listener
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints: [ node.labels.service == logs ]
+    depends_on:
+      - rabbitmq
+      - openobserve
+    # healthcheck:
+    #   test: [ "CMD", "python", "-c", "import sys; sys.exit(0)" ]
+    #   interval: 5s
+    #   timeout: 30s
+    #   retries: 10
+
+  fluentd:
+    image: gcr.io/comment-box-dev/comment_box_fluentd_prod:latest
+    build:
+      context: logging/fluentd
+      dockerfile: Dockerfile
+      # volumes:
+      #   - ./logging/fluentd/conf:/fluentd/etc:z
+      # - nginx_logs:/var/log/nginx:z
+    ports:
+      - 24224:24224
+      - 24224:24224/udp
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints: [ node.labels.service == logs ]
+    links:
+      - openobserve
+    depends_on:
+      - openobserve
+    networks:
+      - api
+
+  proxy:
+    image: jonasal/nginx-certbot:4.2.1
+    build:
+      context: nginx
+      dockerfile: Dockerfile.prod
+    volumes:
+      - ./nginx_secrets:/etc/letsencrypt
+      - ./nginx_conf.d:/etc/nginx/user_conf.d
+    environment:
+      CERTBOT_EMAIL: jonathan@commentbox.app
+      DOMAINS: commentbox.app
+    ports:
+      - 80:80
+      - 443:443
+    env_file:
+      - ./.env.prod.deploy
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints: [ node.labels.service == proxy ]
+    links:
+      - fluentd
+    logging:
+      driver: "fluentd"
+      options:
+        # fluentd-address: "fluentd:24224"
+        fluentd-async-connect: "true"
+        tag: nginx.access
+    depends_on:
+      - landing
+      - api
+      - db
+      - rabbitmq
+      - fluentd
+    networks:
+      - frontend
+      - api
+
+  api:
+    image: gcr.io/comment-box-dev/comment_box_api_prod:latest
+    build:
+      context: slack_app
+      dockerfile: Dockerfile.prod
+    container_name: slack_app
+
+    environment:
+      PORT: 8000
+    ports:
+      - '8211:80'
+    env_file:
+      - ./.env.prod.deploy
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints: [ node.labels.service == adapter ]
+    depends_on:
+      - db
+      - rabbitmq
+    networks:
+      - api
+
+  # database api
+  db:
+    image: gcr.io/comment-box-dev/comment_box_db_prod:latest
+    build:
+      context: db_api
+      dockerfile: Dockerfile.prod
+    container_name: db_api
+
+    networks:
+      - api
+    environment:
+      PORT: 8000
+    ports:
+      - '8213:80'
+    env_file:
+      - ./.env.prod.deploy
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints: [ node.labels.service == logs ]
+    depends_on:
+      - rabbitmq
+      - log_listener
+
+  # Oauth apis
+  google:
+    image: gcr.io/comment-box-dev/comment_box_google_prod:latest
+    build:
+      context: adapters/google
+      dockerfile: Dockerfile.prod
+    container_name: google_auth
+    environment:
+      PORT: 8000
+    ports:
+      - '8212:80'
+    env_file:
+      - ./.env.prod.deploy
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints: [ node.labels.service == adapter ]
+    links:
+      - fluentd
+    logging:
+      driver: "fluentd"
+      options:
+        # fluentd-address: "fluentd:24224"
+        fluentd-async-connect: "true"
+        tag: google.api
+    networks:
+      - api
+
+  # frontend
+  landing:
+    image: gcr.io/comment-box-dev/comment_box_landing_prod:latest
+    ports:
+      - '30011:3000'
+    build:
+      context: landing
+      dockerfile: Dockerfile.prod
+
+    env_file:
+      - ./.env.prod.deploy
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints: [ node.labels.service == proxy ]
+    links:
+      - fluentd
+    logging:
+      driver: "fluentd"
+      options:
+        # fluentd-address: "fluentd:24224"
+        fluentd-async-connect: "true"
+        tag: frontend.landing
+    networks:
+      - frontend
+
+  # workers
+
+  # google worker
+  google_worker:
+    image: gcr.io/comment-box-dev/comment_box_google_worker:latest
+    build:
+      context: adapters/google/workers
+      dockerfile: Dockerfile
+    container_name: google_worker
+    # volumes:
+    #   - ./adapters/google/workers:/google_worker:z
+    ports:
+      - '8312:80'
+    env_file:
+      - ./.env.prod.deploy
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 2
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints: [ node.labels.service == adapter ]
+    links:
+      - fluentd
+    logging:
+      driver: "fluentd"
+      options:
+        # fluentd-address: "fluentd:24224"
+        fluentd-async-connect: "true"
+        tag: google.worker
+    networks:
+      - api
+
+  #db worker
+  db_worker:
+    image: gcr.io/comment-box-dev/comment_box_db_worker:latest
+    build:
+      context: queue_workers/db_worker
+      dockerfile: Dockerfile
+    container_name: db_worker
+    # volumes:
+    #   - ./queue_workers/db_worker:/db_worker:z
+    ports:
+      - '8314:80'
+    env_file:
+      - ./.env.prod.deploy
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 2
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints: [ node.labels.service == logs ]
+    links:
+      - fluentd
+    logging:
+      driver: "fluentd"
+      options:
+        # fluentd-address: "fluentd:24224"
+        fluentd-async-connect: "true"
+        tag: db.worker
+    networks:
+      - api
+    depends_on:
+      - rabbitmq
+      - log_listener
+
+  # slack worker
+  slack_worker:
+    image: gcr.io/comment-box-dev/comment_box_slack_worker:latest
+    build:
+      context: queue_workers/slack_worker
+      dockerfile: Dockerfile
+    container_name: slack_worker
+    # volumes:
+    #   - ./queue_workers/slack_worker:/slack_worker:z
+    # ports:
+    #   - '8313:80'
+    env_file:
+      - ./.env.prod.deploy
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 2
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints: [ node.labels.service == adapter ]
+    logging:
+      driver: "fluentd"
+      options:
+        # fluentd-address: "fluentd:24224"
+        fluentd-async-connect: "true"
+        tag: slack.worker
+    networks:
+      - api
+
+  ml:
+    image: gcr.io/comment-box-dev/comment_box_ml_prod:latest
+    build:
+      context: tomahawk
+      dockerfile: Dockerfile.prod
+    # volumes:
+    #   - ./tomahawk:/tomahawk:z
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./.env.prod.deploy
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 2
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints: [ node.labels.service == logs ]
+    logging:
+      driver: "fluentd"
+      options:
+        # fluentd-address: "fluentd:24224"
+        fluentd-async-connect: "true"
+        tag: tomahawk.api
+    networks:
+      - api
+
+  #tomahawk worker
+  tomahawk_worker:
+    image: gcr.io/comment-box-dev/comment_box_tomahawk_worker_prod:latest
+    build:
+      context: queue_workers/tomahawk_worker
+      dockerfile: Dockerfile
+    container_name: tomahawk_worker
+    # volumes:
+    #   - ./queue_workers/tomahawk_worker:/tomahawk_worker:z
+    ports:
+      - '8315:80'
+    env_file:
+      - ./.env.prod.deploy
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 2
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints: [ node.labels.service == database ]
+    links:
+      - fluentd
+    logging:
+      driver: "fluentd"
+      options:
+        # fluentd-address: "fluentd:24224"
+        fluentd-async-connect: "true"
+        tag: tomahawk.worker
+    networks:
+      - api
+
+  openobserve:
+    image: public.ecr.aws/zinclabs/openobserve:latest
+    ports:
+      - 5080:5080
+    volumes:
+      - openobserve:/data:z
+    environment:
+      ZO_DATA_DIR: /data
+      ZO_ROOT_USER_EMAIL: jonathan@commentbox.app
+      ZO_ROOT_USER_PASSWORD: Ihopenobs1171
+      ZO_DATA_STREAM_DIR: /data
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 2
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints: [ node.labels.service == logs ]
+    networks:
+      - api
+
+
+networks:
+  frontend:
+  api:
+
+
+volumes:
+  nginx_secrets:
+  openobserve:
+
+
